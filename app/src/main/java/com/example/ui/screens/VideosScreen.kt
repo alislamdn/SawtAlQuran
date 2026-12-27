@@ -23,6 +23,11 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.data.QuranRepository
 
+fun youtubeThumbnail(url: String): String {
+    val vId = url.substringAfter("v=").substringBefore("&")
+    return "https://img.youtube.com/vi/$vId/hqdefault.jpg"
+}
+
 @Composable
 fun VideosScreen() {
     val context = LocalContext.current
