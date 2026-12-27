@@ -43,12 +43,66 @@ input[type=range]{accent-color:#123c33;width:100%}
 body.dark{background:#0d2b24;color:#eef3ec}body.dark .card,body.dark .panel,body.dark .chip,body.dark input,body.dark select{background:#14382e;color:#eef3ec;border-color:#2a5546}
 body.dark h1,body.dark h2{color:#e8c87a}body.dark .sub,body.dark .m,body.dark .count{color:#b9cdc0}
 body.gold{background:#f3e8cf}
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&display=swap');
+.mushaf{background:#fffdf8;border:1px solid #e3ded0;border-radius:28px;padding:24px;margin:24px 0}
+.mushaf.night{background:#10231e;color:#eef3ec;border-color:#2a5546}.mushaf.sepia{background:#f3e5c3;color:#3d2f16}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;max-height:340px;overflow:auto;padding:4px}
+.msurah{text-align:left;border:1px solid #d8d0ba;background:transparent;color:inherit;border-radius:16px;padding:12px;cursor:pointer}
+.msurah.on{background:#123c33;color:#fff}.msurah b{display:block}.msurah span{font-size:12px;opacity:.75}
+.mayah{border-bottom:1px solid rgba(169,130,63,.25);padding:18px 10px;border-radius:16px;cursor:pointer}
+.mayah.playing{background:rgba(169,130,63,.18);outline:2px solid #a9823f}
+.mayah .ar{font-family:'Amiri Quran',serif;direction:rtl;text-align:right;line-height:2.1}
+.mayah .tr{line-height:1.65;margin-top:8px}.mayah .ur{direction:rtl;text-align:right;line-height:2}
+.mayah .tl{font-style:italic;opacity:.75;margin-top:6px}
+.mnum{display:inline-grid;place-items:center;min-width:34px;height:34px;border:1px solid #a9823f;border-radius:50%;color:#a9823f;font-weight:700;font-size:13px}
+.mbar{position:sticky;bottom:12px;background:#123c33;color:#fff;border-radius:20px;padding:14px;display:flex;flex-wrap:wrap;gap:9px;align-items:center;z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.mbar button{background:#fff;color:#123c33;border:0;border-radius:999px;padding:10px 15px;font-weight:700;cursor:pointer}
+.mbar select,.mbar input{padding:9px;border-radius:10px;min-width:0}
+.mpage{direction:rtl;text-align:justify;line-height:2.3;padding:26px;border:2px solid rgba(169,130,63,.5);border-radius:20px;margin:14px 0}
+.mpage .mk{color:#a9823f;font-size:.72em}.mpage .pa{cursor:pointer;border-radius:8px}.mpage .pa.playing{background:rgba(169,130,63,.3)}
+.bism{text-align:center;font-family:'Amiri Quran',serif;font-size:30px;margin:18px 0;color:#a9823f}
+.msmall{font-size:13px;opacity:.8}.tafsir{background:rgba(169,130,63,.12);border-radius:14px;padding:14px;margin-top:10px;line-height:1.9}
 </style></head><body><main class="wrap">
 <div class="eyebrow">SAWT AL-QURAN • BY AL-ISLAM MD</div>
 <h1>Closer to the Quran,<br>every day.</h1>
 <p class="sub">Choose your channel — SimpleQuran, DAGG Productions, Munawwar Productions, Al-Huda Productions, plus recommended channels. Every video is verified from the channel's own YouTube feed.</p>
 <section class="ayah"><div class="eyebrow">AYAH OF THE DAY</div><div class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><p>In the name of Allah, the Entirely Merciful, the Especially Merciful. (Al-Fatihah 1:1)</p></section>
 
+
+<h2>📖 Our Mushaf — read &amp; listen here</h2>
+<section class="mushaf" id="mushafPanel">
+<p class="msmall">Full Mushaf on SawtAlQuran: tap any ayah to listen through our side with your default reciter, pitch &amp; echo. Arabic Uthmani + Saheeh International + Urdu (Jalandhry) via AlQuran Cloud.</p>
+<div class="controls">
+<input id="mSearch" placeholder="Search surah… e.g. Kahf, 36, Yasin">
+<select id="mJuz"><option value="">Jump to Juz…</option></select>
+<input id="mPage" type="number" min="1" max="604" placeholder="Page 1–604" style="flex:0 0 130px">
+<button class="wbtn" id="mGoPage">Go page</button>
+<button class="wbtn ghost" id="mResume">↩ Last read</button>
+<button class="wbtn ghost" id="mBookmarksBtn">🔖 Bookmarks</button>
+</div>
+<div class="mgrid" id="mSurahs"></div>
+<div class="controls">
+<select id="mView"><option value="ayah">Ayah by ayah</option><option value="page">Mushaf page view</option></select>
+<select id="mTrans"><option value="en">English translation</option><option value="ur">Urdu translation</option><option value="both">English + Urdu</option><option value="off">No translation</option></select>
+<select id="mTheme"><option value="day">Day</option><option value="sepia">Sepia</option><option value="night">Night</option></select>
+<select id="mFont"><option value="'Amiri Quran',serif">Amiri Quran font</option><option value="'Scheherazade New',serif">Scheherazade font</option></select>
+<label class="msmall">Arabic size <input id="mSize" type="range" min="24" max="52" value="34" style="vertical-align:middle"></label>
+<label class="msmall"><input type="checkbox" id="mTranslit"> Transliteration</label>
+</div>
+<h3 id="mTitle" style="font-family:Georgia,serif"></h3>
+<p class="msmall" id="mMeta">Pick a surah above.</p>
+<div id="mBookmarks"></div>
+<div id="mBody"></div>
+<div class="mbar">
+<button id="mPrev">⏮ Prev</button><button id="mPlay">▶ Listen</button><button id="mNext">Next ⏭</button>
+<span id="mNow">—</span>
+<select id="mRepeat"><option value="1">Repeat ayah ×1</option><option value="2">×2</option><option value="3">×3</option><option value="5">×5</option><option value="999">∞ repeat ayah</option></select>
+<label><input type="checkbox" id="mRepeatSurah"> Repeat surah</label>
+<span>Loop <input id="mFrom" type="number" min="1" style="width:62px" placeholder="from">–<input id="mTo" type="number" min="1" style="width:62px" placeholder="to"></span>
+<a href="#audioPanel" style="color:#e8c87a;font-weight:700">Pitch / echo / sounds ↓</a>
+</div>
+</section>
 <h2>📺 Choose a channel</h2><div class="chan" id="chans"></div>
 
 <div id="player"><h3 id="ptitle"></h3><iframe id="pframe" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe><p><a id="plink" target="_blank" style="color:#e8c87a">Open on YouTube ↗</a></p></div>
@@ -211,5 +265,94 @@ function startAmbient(){
 }
 applyDefaults();
 if(!DEF.done)openWizard();
+
+// ===== Mushaf =====
+let mSurahN=36,mData=null,mCache={},mRepeatLeft=1;
+const mBook=()=>JSON.parse(localStorage.getItem('sawt-bookmarks')||'[]');
+$('mJuz').innerHTML='<option value="">Jump to Juz…</option>'+Array.from({length:30},(_,i)=>`<option value="${i+1}">Juz ${i+1}</option>`).join('');
+function mSurahList(){const q=$('mSearch').value.toLowerCase();
+ $('mSurahs').innerHTML=SURAHS.map((n,i)=>({n,i})).filter(x=>!q||x.n.toLowerCase().includes(q)||String(x.i+1)===q)
+ .map(x=>`<button class="msurah ${x.i+1===mSurahN?'on':''}" onclick="mLoad(${x.i+1})"><b>${x.i+1}. ${x.n}</b><span>${AYAH[x.i]} ayat</span></button>`).join('')}
+$('mSearch').addEventListener('input',mSurahList);
+const BISM='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+function mClean(t,surah,ayah){t=t.replace(/^\ufeff/,'');if(ayah===1&&surah!==1&&surah!==9&&t.startsWith(BISM))t=t.slice(BISM.length).trim();return t}
+async function mLoad(n,goAyah){
+ mSurahN=n;mSurahList();$('mMeta').textContent='Loading '+SURAHS[n-1]+'…';
+ if(!mCache[n]){
+  try{const c=localStorage.getItem('sawt-mushaf-'+n);if(c)mCache[n]=JSON.parse(c)}catch(e){}
+ }
+ if(!mCache[n]){
+  const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,en.sahih,ur.jalandhry,en.transliteration`);
+  const j=await r.json();if(j.code!==200)throw new Error('api');
+  mCache[n]=j.data;
+  try{localStorage.setItem('sawt-mushaf-'+n,JSON.stringify(j.data))}catch(e){}
+ }
+ mData=mCache[n];
+ $('mTitle').textContent=n+'. '+SURAHS[n-1]+' — '+mData[0].name;
+ $('mMeta').textContent=`${mData[0].englishNameTranslation} • ${mData[0].revelationType} • ${AYAH[n-1]} ayat • Pages ${mData[0].ayahs[0].page}–${mData[0].ayahs.at(-1).page} • Juz ${mData[0].ayahs[0].juz}`;
+ mRender();
+ if(goAyah)setTimeout(()=>mScroll(goAyah),80);
+}
+function mRender(){
+ if(!mData)return;const size=$('mSize').value,trans=$('mTrans').value,tl=$('mTranslit').checked,font=$('mFont').value;
+ $('mushafPanel').className='mushaf '+($('mTheme').value==='day'?'':$('mTheme').value);
+ const bism=(mSurahN!==1&&mSurahN!==9)?`<div class="bism">${BISM}</div>`:'';
+ const books=mBook();
+ if($('mView').value==='page'){
+  let pages={};mData[0].ayahs.forEach(a=>{(pages[a.page]=pages[a.page]||[]).push(a)});
+  $('mBody').innerHTML=bism+Object.entries(pages).map(([pg,ays])=>`<div class="mpage" style="font-family:${font};font-size:${size}px">${ays.map(a=>`<span class="pa" id="mp-${a.numberInSurah}" onclick="mPlayAyah(${a.numberInSurah})">${mClean(a.text,mSurahN,a.numberInSurah)} <span class="mk">﴿${a.numberInSurah}﴾</span></span> `).join('')}<div class="msmall" style="text-align:center">— Page ${pg} / 604 —</div></div>`).join('');
+ }else{
+  $('mBody').innerHTML=bism+mData[0].ayahs.map((a,i)=>{
+   const en=mData[1].ayahs[i].text,ur=mData[2].ayahs[i].text,translit=mData[3].ayahs[i].text;
+   const bk=books.includes(mSurahN+':'+a.numberInSurah);
+   return `<div class="mayah" id="ma-${a.numberInSurah}" onclick="mPlayAyah(${a.numberInSurah})">
+   <span class="mnum">${a.numberInSurah}</span> <span class="msmall">Juz ${a.juz} • Page ${a.page}</span>
+   <button class="btn" style="flex:none;float:right" onclick="event.stopPropagation();mBookmark(${a.numberInSurah})">${bk?'🔖 Saved':'🔖 Bookmark'}</button>
+   <button class="btn" style="flex:none;float:right;margin-right:6px" onclick="event.stopPropagation();mTafsir(${a.numberInSurah},this)">Tafsir</button>
+   <div class="ar" style="font-family:${font};font-size:${size}px">${mClean(a.text,mSurahN,a.numberInSurah)}</div>
+   ${tl?`<div class="tl">${translit}</div>`:''}
+   ${(trans==='en'||trans==='both')?`<div class="tr">${en}</div>`:''}
+   ${(trans==='ur'||trans==='both')?`<div class="tr ur">${ur}</div>`:''}
+   <div class="tafsir-slot"></div></div>`}).join('');
+ }
+ mHighlight();
+}
+['mView','mTrans','mTheme','mFont','mSize','mTranslit'].forEach(id=>$(id).addEventListener('change',mRender));
+$('mSize').addEventListener('input',mRender);
+function mBookmark(a){let b=mBook(),k=mSurahN+':'+a;b=b.includes(k)?b.filter(x=>x!==k):[...b,k];localStorage.setItem('sawt-bookmarks',JSON.stringify(b));mRender()}
+$('mBookmarksBtn').onclick=()=>{const b=mBook();$('mBookmarks').innerHTML=b.length?'<div class="chips">'+b.map(k=>{const[s,a]=k.split(':');return `<button class="chip" onclick="mLoad(${s},${a})">🔖 ${SURAHS[s-1]} ${s}:${a}</button>`}).join('')+'</div>':'<p class="msmall">No bookmarks yet — tap Bookmark on any ayah.</p>'};
+async function mTafsir(a,btn){const slot=btn.closest('.mayah').querySelector('.tafsir-slot');slot.innerHTML='<div class="tafsir">Loading tafsir…</div>';
+ const r=await fetch(`https://api.alquran.cloud/v1/ayah/${mSurahN}:${a}/ar.muyassar`);const j=await r.json();
+ slot.innerHTML=`<div class="tafsir" dir="rtl" style="text-align:right"><b>تفسير الميسر — ${mSurahN}:${a}</b><br>${j.data.text}</div>`}
+function mScroll(a){const el=$('ma-'+a)||$('mp-'+a);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}
+function mHighlight(){document.querySelectorAll('.mayah.playing,.pa.playing').forEach(e=>e.classList.remove('playing'));
+ if(curSurah===mSurahN){const el=$('ma-'+curAyah)||$('mp-'+curAyah);if(el)el.classList.add('playing')}
+ $('mNow').textContent=SURAHS[curSurah-1]+' '+curSurah+':'+curAyah+' / '+AYAH[curSurah-1];
+ $('mPlay').textContent=playing?'⏸ Pause':'▶ Listen'}
+function mPlayAyah(a){initAudio();AC.resume();startAmbient();curSurah=mSurahN;curAyah=a;mRepeatLeft=+$('mRepeat').value;playing=true;$('playAudio').textContent='⏸ Pause';playAyah();mHighlight();mScroll(a);
+ localStorage.setItem('sawt-lastread',JSON.stringify({s:curSurah,a:curAyah}))}
+// wrap existing player for sync + repeat/loop
+const _playAyah=playAyah;
+playAyah=function(){_playAyah();if(curSurah===mSurahN){mHighlight();mScroll(curAyah)}localStorage.setItem('sawt-lastread',JSON.stringify({s:curSurah,a:curAyah}))};
+nextAyah=function(){
+ if(mRepeatLeft>1){mRepeatLeft--;playAyah();return}
+ const from=+$('mFrom').value,to=+$('mTo').value;
+ if(from&&to&&curSurah===mSurahN&&curAyah>=to){curAyah=from;mRepeatLeft=+$('mRepeat').value;playAyah();return}
+ if(curAyah<AYAH[curSurah-1]){curAyah++;mRepeatLeft=+$('mRepeat').value;playAyah()}
+ else if($('mRepeatSurah').checked){curAyah=1;mRepeatLeft=+$('mRepeat').value;playAyah()}
+ else{playing=false;$('nowPlaying').textContent='✓ Surah complete. May Allah bless your listening.';$('playAudio').textContent='▶ Play surah';mHighlight()}
+};
+$('mPlay').onclick=()=>{initAudio();AC.resume();
+ if(playing){audioEl.pause();playing=false;$('playAudio').textContent='▶ Resume';mHighlight();return}
+ if(curSurah!==mSurahN||!audioEl.src){mPlayAyah(curSurah===mSurahN?curAyah:1);return}
+ playing=true;audioEl.play();$('playAudio').textContent='⏸ Pause';mHighlight()};
+$('mNext').onclick=()=>{if(curAyah<AYAH[curSurah-1])mPlayAyah(curAyah+1)};
+$('mPrev').onclick=()=>{if(curAyah>1)mPlayAyah(curAyah-1)};
+$('mResume').onclick=()=>{const l=JSON.parse(localStorage.getItem('sawt-lastread')||'null');if(l){curSurah=l.s;curAyah=l.a;mLoad(l.s,l.a)}else mLoad(36,1)};
+$('mJuz').onchange=async e=>{if(!e.target.value)return;const r=await fetch(`https://api.alquran.cloud/v1/juz/${e.target.value}/quran-uthmani`);const j=await r.json();const a=j.data.ayahs[0];mLoad(a.surah.number,a.numberInSurah)};
+$('mGoPage').onclick=async()=>{const pg=Math.min(604,Math.max(1,+$('mPage').value||1));const r=await fetch(`https://api.alquran.cloud/v1/page/${pg}/quran-uthmani`);const j=await r.json();const a=j.data.ayahs[0];$('mView').value='page';await mLoad(a.surah.number,a.numberInSurah)};
+mSurahList();
+(function(){const l=JSON.parse(localStorage.getItem('sawt-lastread')||'null');if(l){curSurah=l.s;curAyah=l.a;mLoad(l.s)}else mLoad(36)})();
+
 
 </script></body></html>
