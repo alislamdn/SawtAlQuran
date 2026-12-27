@@ -161,13 +161,23 @@ fun SetupScreen(onDone: (String, String) -> Unit) {
     var channel by remember { mutableStateOf("SimpleQuran") }
     var reciter by remember { mutableStateOf("dosari") }
     Column(Modifier.fillMaxSize().padding(20.dp)) {
-        Text("SawtAlQuran", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-        Text("Setup ${step + 1} of 3", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // Top header: Back / Next always top-right, visible on every step
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("SawtAlQuran", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text("Setup ${step + 1} of 3", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (step > 0) OutlinedButton(onClick = { step-- }) { Text("Back") }
+            Spacer(Modifier.width(8.dp))
+            Button(onClick = { if (step < 2) step++ else onDone(channel, reciter) }) {
+                Text(if (step < 2) "Next" else "Start")
+            }
+        }
         Spacer(Modifier.height(16.dp))
         when (step) {
             0 -> {
                 Text("Assalamu alaikum. Choose your default YouTube channel.", fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                LazyColumn { items(QuranRepository.channels) { ch ->
+                LazyColumn(Modifier.weight(1f)) { items(QuranRepository.channels) { ch ->
                     ListItem(headlineContent = { Text(ch.name) }, supportingContent = { Text("${ch.handle} - ${ch.videoCount} videos") },
                         trailingContent = { if (channel == ch.name) Icon(Icons.Default.Check, null) },
                         modifier = Modifier.clickable { channel = ch.name })
@@ -175,17 +185,20 @@ fun SetupScreen(onDone: (String, String) -> Unit) {
             }
             1 -> {
                 Text("Choose your default reciter.", fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                LazyColumn { items(QuranRepository.reciters) { r ->
+                LazyColumn(Modifier.weight(1f)) { items(QuranRepository.reciters) { r ->
                     ListItem(headlineContent = { Text(r.name) }, supportingContent = { Text("${r.style} - ${r.country}") },
                         trailingContent = { if (reciter == r.id) Icon(Icons.Default.Check, null) },
                         modifier = Modifier.clickable { reciter = r.id })
                 } }
             }
-            else -> Text("Your defaults are saved on this device. You can change them anytime in Settings.\n\nDefault channel: $channel\nDefault reciter: ${QuranRepository.reciters.first { it.id == reciter }.name}", fontSize = 16.sp)
+            else -> Column(Modifier.weight(1f)) { Text("Your defaults are saved on this device. You can change them anytime in Settings.\n\nDefault channel: $channel\nDefault reciter: ${QuranRepository.reciters.first { it.id == reciter }.name}", fontSize = 16.sp) }
         }
-        Spacer(Modifier.weight(1f))
-        Button(onClick = { if (step < 2) step++ else onDone(channel, reciter) }, Modifier.fillMaxWidth()) {
-            Text(if (step < 2) "Next" else "Start Listening")
+        Spacer(Modifier.height(12.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (step > 0) OutlinedButton(onClick = { step-- }, Modifier.weight(1f)) { Text("Back") }
+            Button(onClick = { if (step < 2) step++ else onDone(channel, reciter) }, Modifier.weight(1f)) {
+                Text(if (step < 2) "Next" else "Start Listening")
+            }
         }
     }
 }

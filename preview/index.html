@@ -29,7 +29,11 @@ input{flex:1;min-width:220px}
 .count{color:#64736b;font-weight:650}footer{color:#64736b;margin-top:48px;font-size:14px;line-height:1.6}
 
 #wizard{position:fixed;inset:0;background:rgba(13,43,36,.72);display:none;place-items:center;z-index:50;padding:18px}
-#wizard .box{background:#f7f3ea;max-width:560px;width:100%;border-radius:28px;padding:30px;max-height:92vh;overflow:auto}
+#wizard .box{background:#f7f3ea;max-width:560px;width:100%;border-radius:28px;padding:0 30px 30px;max-height:92vh;overflow:auto;box-sizing:border-box}
+.whead{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f7f3ea;padding:16px 0 12px;border-bottom:1px solid #e3ded0;margin-bottom:16px}
+.whead .wbtns{display:flex;gap:8px;margin-left:auto}
+.whead .wbtn{padding:11px 20px;white-space:nowrap}
+@media(max-width:480px){#wizard{padding:8px}#wizard .box{padding:0 18px 22px}.whead .wbtn{padding:10px 16px}}
 #wizard h2{margin-top:0}.opts{display:grid;gap:10px;margin:16px 0}
 .opt{padding:14px 16px;border:1px solid #d8d0ba;border-radius:16px;background:#fffdf8;cursor:pointer;text-align:left;font-weight:650;color:#123c33}
 .opt.on{background:#123c33;color:#fff}
@@ -170,8 +174,8 @@ input::placeholder{color:#a9bfa9}
 <button class="wbtn ghost" onclick="resetDefaults()">Reset defaults</button></div>
 </section>
 </div>
-<div id="wizard"><div class="box"><div class="dots" id="wdots"></div><div id="wbody"></div>
-<div class="wrow"><button class="wbtn ghost" id="wback">Back</button><button class="wbtn" id="wnext">Next</button></div></div></div>
+<div id="wizard"><div class="box"><div class="whead"><div class="dots" id="wdots"></div><div class="wbtns"><button class="wbtn ghost" id="wback">Back</button><button class="wbtn" id="wnext">Next</button></div></div><div id="wbody"></div>
+<div class="wrow"><button class="wbtn ghost" id="wback2">Back</button><button class="wbtn" id="wnext2">Next</button></div></div></div>
 <footer>SawtAlQuran by Al-Islam MD • Videos play via YouTube and belong to their channels.<br>All 9,010 public videos, Shorts and streams from our 6 channels are loaded here — search any channel. Videos play via YouTube and belong to their channels.</footer>
 <nav id="bottomNav">
 <button data-page="home" onclick="goPage('home')"><span>🏠</span>Home</button>
@@ -272,11 +276,15 @@ function openWizard(){step=0;$('wizard').style.display='grid';drawStep()}
 function drawStep(){
  const st=STEPS[step];$('wdots').textContent='●'.repeat(step+1)+'○'.repeat(STEPS.length-step-1);
  $('wbody').innerHTML=`<h2>${st.t}</h2><p class="sub">${st.s}</p><div class="opts">${st.opts.map(o=>`<button class="opt ${DEF[st.key]===o?'on':''}" onclick="DEF['${st.key}']='${o.replace(/'/g,"\\'")}';drawStep()">${o}</button>`).join('')}</div>`;
- $('wback').style.visibility=step?'visible':'hidden';
- $('wnext').textContent=step===STEPS.length-1?'Start listening ✓':'Next';
+ const lbl=step===STEPS.length-1?'Start listening ✓':'Next';
+ ['wback','wback2'].forEach(id=>$(id).style.visibility=step?'visible':'hidden');
+ ['wnext','wnext2'].forEach(id=>$(id).textContent=lbl);
+ document.querySelector('#wizard .box').scrollTop=0;
 }
-$('wback').onclick=()=>{if(step>0){step--;drawStep()}};
-$('wnext').onclick=()=>{if(step<STEPS.length-1){step++;drawStep()}else{DEF.done=true;$('wizard').style.display='none';saveDef();startAmbient()}};
+function wizBack(){if(step>0){step--;drawStep()}}
+function wizNext(){if(step<STEPS.length-1){step++;drawStep()}else{DEF.done=true;$('wizard').style.display='none';saveDef();startAmbient()}}
+$('wback').onclick=wizBack;$('wback2').onclick=wizBack;
+$('wnext').onclick=wizNext;$('wnext2').onclick=wizNext;
 // audio engine
 $('reciter').innerHTML=RECITERS.map(r=>`<option>${r[0]}</option>`).join('');
 $('surahAudio').innerHTML=SURAHS.map((s,i)=>`<option value="${i+1}">${i+1}. ${s}</option>`).join('');
