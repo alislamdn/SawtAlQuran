@@ -1,19 +1,19 @@
 package com.example.ui.theme
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-private val SawtColorScheme = lightColorScheme(
-    primary = DeepTeal,
-    onPrimary = Color.White,
+private val SawtColorScheme = darkColorScheme(
+    primary = GoldPrimary,
+    onPrimary = Color(0xFF1E2A26),
     primaryContainer = TealContainer,
-    onPrimaryContainer = DeepTeal,
+    onPrimaryContainer = TextPrimary,
     secondary = GoldSecondary,
-    onSecondary = Color.White,
+    onSecondary = Color(0xFF1E2A26),
     secondaryContainer = GoldContainer,
-    onSecondaryContainer = Color(0xFF6E551F),
+    onSecondaryContainer = TextPrimary,
     tertiary = TealSoft,
     background = CreamBackground,
     surface = CardSurface,
@@ -21,7 +21,7 @@ private val SawtColorScheme = lightColorScheme(
     onBackground = TextPrimary,
     onSurface = TextPrimary,
     onSurfaceVariant = TextSecondary,
-    outline = Color(0xFFD8DED4)
+    outline = Color(0xFF2E5C4E)
 )
 
 @Composable
