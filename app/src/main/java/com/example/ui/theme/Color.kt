@@ -2,11 +2,15 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val JetBlack = Color(0xFF050505)
-val CardSurface = Color(0xFF141414)
-val CardElevated = Color(0xFF1E1E1E)
-val GoldPrimary = Color(0xFFFFD700)
-val GoldSecondary = Color(0xFFE5C158)
-val GoldContainer = Color(0xFF2A2415)
-val TextPrimary = Color(0xFFFFFFFF)
-val TextSecondary = Color(0xFFB3B3B3)
+// Calm, warm palette inspired by alif-lam-ra.com (original SawtAlQuran values)
+val DeepTeal = Color(0xFF123C33)
+val TealSoft = Color(0xFF1E574A)
+val GoldPrimary = Color(0xFFC6A15B)
+val GoldSecondary = Color(0xFFA9823F)
+val CreamBackground = Color(0xFFF7F3EA)
+val CardSurface = Color(0xFFFFFDF8)
+val CardElevated = Color(0xFFEFF3EC)
+val GoldContainer = Color(0xFFF1E6D2)
+val TealContainer = Color(0xFFE3EDE6)
+val TextPrimary = Color(0xFF1E2A26)
+val TextSecondary = Color(0xFF64736B)

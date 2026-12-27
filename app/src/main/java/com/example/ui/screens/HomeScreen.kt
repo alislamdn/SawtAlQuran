@@ -125,7 +125,7 @@ fun HomeScreen() {
                                                 val x = index * (barWidth + spacing)
                                                 val h = size.height * mult
                                                 drawLine(
-                                                    color = Color.Yellow,
+                                                    color = MaterialTheme.colorScheme.secondary,
                                                     start = Offset(x, size.height),
                                                     end = Offset(x, size.height - h),
                                                     strokeWidth = barWidth

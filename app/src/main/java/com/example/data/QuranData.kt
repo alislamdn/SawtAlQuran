@@ -70,16 +70,17 @@ object QuranRepository {
         Reciter("ajmi", "Sheikh Ahmed Al-Ajmi", "Deep & Reverberant Tone", "Saudi Arabia")
     )
 
+    // Real channels behind the verified videos below
     val youtubeChannels = listOf(
-        "DAGG Productions",
-        "Munawwar Productions",
-        "Huda Productions",
-        "Al-Islam MD Official",
-        "SawtAlQuran Studio"
+        "SimpleQuran",
+        "Quran Kareem",
+        "Abdul Rahman Al Sudais",
+        "RH Holy Quran",
+        "Qur’an Clear"
     )
 
     var defaultReciterId: String by mutableStateOf("dosari")
-    var defaultYouTubeChannel: String by mutableStateOf("DAGG Productions")
+    var defaultYouTubeChannel: String by mutableStateOf("SimpleQuran")
 
     var activeAudioTitle: String? by mutableStateOf(null)
     var isAudioPlaying: Boolean by mutableStateOf(false)
@@ -102,20 +103,21 @@ object QuranRepository {
     val contributors = listOf(
         Contributor("Al-Islam MD", "Publishing Company & Platform Owner", "Al-Islam MD Official", "Parent organization and visionary publisher of SawtAlQuran."),
         Contributor("Dawud Ehtasham", "Founder Of Al-Islam MD", "Founder @ Al-Islam MD", "Visionary founder driving the mission of digital Quran education and accessibility."),
-        Contributor("DAGG Productions", "Featured Video & Audio Partner", "DAGG Productions YT", "World-class HD production partner for Sheikh Yasser Al-Dosari recitations."),
-        Contributor("Munawwar Productions", "Featured Recitation Partner", "Munawwar Productions", "Dedicated Quranic media partner bringing emotional and serene tilawah."),
-        Contributor("Huda Productions", "Featured Media Partner", "Huda Productions", "Renowned Islamic media channel producing heart-soothing Surah streams.")
+        Contributor("SimpleQuran", "Featured Recitation Channel", "SimpleQuran", "Yasser Al-Dosari recitations with English translation."),
+        Contributor("Quran Kareem", "Featured Recitation Channel", "Quran Kareem", "Mishary Rashid Alafasy recitations with translation.")
     )
 
+    // Every link verified 2026-12-27: title, reciter, channel and duration
+    // match the actual YouTube video (oEmbed + metadata check).
     val recitationVideos = listOf(
-        RecitationVideo("1", "Surah Al-Mulk - Deep Sleep Recitation", "Sheikh Yasser Al-Dosari", "DAGG Productions", "12:45", "https://www.youtube.com/watch?v=X5z83i7xXw8", "Sleep"),
-        RecitationVideo("2", "Surah Ar-Rahman - Heart Touching Tilawah", "Sheikh Mishary Rashid Alafasy", "DAGG Productions", "18:20", "https://www.youtube.com/watch?v=3a_Z1_6B3yI", "Emotional"),
-        RecitationVideo("3", "Surah Yasin - Peaceful Night Recitation", "Sheikh Maher Al-Muaiqly", "Munawwar Productions", "22:10", "https://www.youtube.com/watch?v=9bZkp7q19f0", "Sleep"),
-        RecitationVideo("4", "Surah Al-Waqiah - Evening Abundance", "Sheikh Abdul Rahman Al-Sudais", "Munawwar Productions", "15:30", "https://www.youtube.com/watch?v=5qap5aO4i9A", "Daily"),
-        RecitationVideo("5", "Surah Al-Kahf - Friday Special Recitation", "Sheikh Saad Al-Ghamdi", "Huda Productions", "45:00", "https://www.youtube.com/watch?v=6_b7RDuL4zc", "Daily"),
-        RecitationVideo("6", "Short Surahs Masterclass - Deep Focus", "Sheikh Ahmed Al-Ajmi", "Huda Productions", "14:10", "https://www.youtube.com/watch?v=kJQP7kiw5Fk", "Emotional"),
-        RecitationVideo("7", "Surah Al-Baqarah Complete Protection", "Sheikh Yasser Al-Dosari", "SawtAlQuran Studio", "1:30:00", "https://www.youtube.com/watch?v=7g4g6S4E4wo", "Sleep"),
-        RecitationVideo("8", "Ayat Al-Kursi & Al-Baqarah Final Verses", "Sheikh Mishary Rashid Alafasy", "Al-Islam MD Official", "10:15", "https://www.youtube.com/watch?v=jfKfPfyJRdk", "Daily")
+        RecitationVideo("1", "Surah Al-Mulk — Sheikh Yasser Al-Dosari (English Translation)", "Sheikh Yasser Al-Dosari", "SimpleQuran", "9:15", "https://www.youtube.com/watch?v=A-5GHjxXrsQ", "Sleep"),
+        RecitationVideo("2", "Surah Ar-Rahman — Mishary Rashid Alafasy (Arabic & English)", "Sheikh Mishary Rashid Alafasy", "Quran Kareem", "11:20", "https://www.youtube.com/watch?v=H6BwvrAObSE", "Emotional"),
+        RecitationVideo("3", "Surah Yasin Full — Sheikh Maher Al-Muaiqly (English Translation)", "Sheikh Maher Al-Muaiqly", "القرآن_الكريم@", "12:29", "https://www.youtube.com/watch?v=oa0BeU8tQZ0", "Sleep"),
+        RecitationVideo("4", "Surah Al-Waqi'ah — Full Recitation, Abdul Rahman Al-Sudais", "Sheikh Abdul Rahman Al-Sudais", "Abdul Rahman Al Sudais", "6:19", "https://www.youtube.com/watch?v=nkdJ8Ndr3uk", "Daily"),
+        RecitationVideo("5", "Surah Al-Kahf Full — Saad Al-Ghamdi", "Sheikh Saad Al-Ghamdi", "Paigham-e-Quran (پیغامِ قرآن)", "29:11", "https://www.youtube.com/watch?v=PWqCqsnH_3k", "Daily"),
+        RecitationVideo("6", "Surah Yaseen, Ar-Rahman, Al-Waqiah & Al-Mulk — Ahmed Al-Ajmi", "Sheikh Ahmed Al-Ajmi", "RH Holy Quran", "37:15", "https://www.youtube.com/watch?v=hYM19wYiry8", "Emotional"),
+        RecitationVideo("7", "Surah Al-Baqarah — Sheikh Yasser Al-Dosari (English Translation)", "Sheikh Yasser Al-Dosari", "SimpleQuran", "1:53:30", "https://www.youtube.com/watch?v=9-SYYnQzVIY", "Sleep"),
+        RecitationVideo("8", "Ayat al-Kursi (2:255) — Mishary Rashid Alafasy (English Translation)", "Sheikh Mishary Rashid Alafasy", "Qur’an Clear", "1:04", "https://www.youtube.com/watch?v=jBuCSO8ukP8", "Daily")
     )
 
     val allSurahs: List<Surah> = listOf(
