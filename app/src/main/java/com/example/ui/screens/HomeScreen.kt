@@ -117,6 +117,7 @@ fun HomeScreen() {
 
                                     // Dynamic Audio Waveform Visualizer
                                     if (isPlaying) {
+                                        val barColor = MaterialTheme.colorScheme.secondary
                                         Canvas(modifier = Modifier.width(36.dp).height(24.dp)) {
                                             val barWidth = 4.dp.toPx()
                                             val spacing = 3.dp.toPx()
@@ -125,7 +126,7 @@ fun HomeScreen() {
                                                 val x = index * (barWidth + spacing)
                                                 val h = size.height * mult
                                                 drawLine(
-                                                    color = MaterialTheme.colorScheme.secondary,
+                                                    color = barColor,
                                                     start = Offset(x, size.height),
                                                     end = Offset(x, size.height - h),
                                                     strokeWidth = barWidth
