@@ -27,6 +27,22 @@ input{flex:1;min-width:220px}
 #player{display:none;background:#0d2b24;border-radius:28px;padding:18px;margin:24px 0;color:#fff}
 #player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:18px}
 .count{color:#64736b;font-weight:650}footer{color:#64736b;margin-top:48px;font-size:14px;line-height:1.6}
+
+#wizard{position:fixed;inset:0;background:rgba(13,43,36,.72);display:none;place-items:center;z-index:50;padding:18px}
+#wizard .box{background:#f7f3ea;max-width:560px;width:100%;border-radius:28px;padding:30px;max-height:92vh;overflow:auto}
+#wizard h2{margin-top:0}.opts{display:grid;gap:10px;margin:16px 0}
+.opt{padding:14px 16px;border:1px solid #d8d0ba;border-radius:16px;background:#fffdf8;cursor:pointer;text-align:left;font-weight:650;color:#123c33}
+.opt.on{background:#123c33;color:#fff}
+.wrow{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.wbtn{background:#123c33;color:#fff;border:0;padding:13px 24px;border-radius:999px;font-weight:700;cursor:pointer}
+.wbtn.ghost{background:#fffdf8;color:#123c33;border:1px solid #d8d0ba}
+.dots{color:#a9823f;letter-spacing:4px}
+.panel{background:#fffdf8;border:1px solid #e3ded0;border-radius:28px;padding:24px;margin:24px 0}
+.sl{display:grid;grid-template-columns:130px 1fr 52px;gap:12px;align-items:center;margin:12px 0;font-weight:650;color:#123c33}
+input[type=range]{accent-color:#123c33;width:100%}
+body.dark{background:#0d2b24;color:#eef3ec}body.dark .card,body.dark .panel,body.dark .chip,body.dark input,body.dark select{background:#14382e;color:#eef3ec;border-color:#2a5546}
+body.dark h1,body.dark h2{color:#e8c87a}body.dark .sub,body.dark .m,body.dark .count{color:#b9cdc0}
+body.gold{background:#f3e8cf}
 </style></head><body><main class="wrap">
 <div class="eyebrow">SAWT AL-QURAN • BY AL-ISLAM MD</div>
 <h1>Closer to the Quran,<br>every day.</h1>
@@ -46,6 +62,31 @@ input{flex:1;min-width:220px}
 <select id="view"><option value="all">All videos</option><option value="fav">★ Favorites</option><option value="recent">↩ Continue watching</option></select>
 </div>
 <p class="count" id="count"></p><div class="grid" id="grid"></div>
+
+<h2>🎧 Audio Player — pitch, echo & all sounds</h2>
+<section class="panel" id="audioPanel">
+<p class="m">Built-in recitation audio (EveryAyah). Pitch, echo/reverb, bass & treble work here. Note: YouTube does not allow pitch/echo changes inside its player, so those controls apply to this audio player.</p>
+<div class="controls"><select id="reciter"></select><select id="surahAudio"></select>
+<button class="wbtn" id="playAudio">▶ Play surah</button><button class="wbtn ghost" id="stopAudio">■ Stop</button></div>
+<p class="count" id="nowPlaying">Choose your default reciter in setup — it loads here automatically.</p>
+<div class="sl"><span>🔊 Volume</span><input type="range" id="sVol" min="0" max="100" value="90"><span id="vVol"></span></div>
+<div class="sl"><span>🎚 Pitch</span><input type="range" id="sPitch" min="-6" max="6" step="0.5" value="0"><span id="vPitch"></span></div>
+<div class="sl"><span>🏔 Echo / Reverb</span><input type="range" id="sEcho" min="0" max="100" value="15"><span id="vEcho"></span></div>
+<div class="sl"><span>⏩ Speed</span><input type="range" id="sSpeed" min="50" max="150" value="100"><span id="vSpeed"></span></div>
+<div class="sl"><span>🔉 Bass</span><input type="range" id="sBass" min="-15" max="15" value="0"><span id="vBass"></span></div>
+<div class="sl"><span>🔔 Treble</span><input type="range" id="sTreble" min="-15" max="15" value="0"><span id="vTreble"></span></div>
+<div class="sl"><span>🌧 Ambient</span><select id="ambient"><option value="none">None</option><option value="rain">Rain</option><option value="wind">Wind</option><option value="ocean">Ocean</option><option value="fire">Fire</option></select><span></span></div>
+<div class="sl"><span>🌧 Ambient vol</span><input type="range" id="sAmb" min="0" max="100" value="25"><span id="vAmb"></span></div>
+</section>
+
+<h2>⚙️ Your defaults</h2>
+<section class="panel">
+<p class="count" id="defaultsText"></p>
+<div class="controls"><button class="wbtn" onclick="openWizard()">↻ Run setup again</button>
+<button class="wbtn ghost" onclick="resetDefaults()">Reset defaults</button></div>
+</section>
+<div id="wizard"><div class="box"><div class="dots" id="wdots"></div><div id="wbody"></div>
+<div class="wrow"><button class="wbtn ghost" id="wback">Back</button><button class="wbtn" id="wnext">Next</button></div></div></div>
 <footer>SawtAlQuran by Al-Islam MD • Videos play via YouTube and belong to their channels.<br>Showing the latest verified videos from each channel's YouTube feed. Tap “All videos on YouTube” on any channel to see every video that channel has ever uploaded.</footer>
 </main>
 <script>
@@ -74,4 +115,100 @@ function render(){
 }
 ['q','surah','sort','view'].forEach(id=>$(id).addEventListener('input',render));
 chips();render();
+
+// ===== Setup wizard + defaults + audio (Alif Laam Raa-style steps, original) =====
+const RECITERS=[['Mishary Rashid Alafasy','Alafasy_128kbps'],['Yasser Al-Dosari','Yasser_Ad-Dussary_128kbps'],['Maher Al-Muaiqly','MaherAlMuaiqly128kbps'],['Saud Al-Shuraim','Saood_ash-Shuraym_128kbps'],['Abdul Basit','Abdul_Basit_Murattal_192kbps'],['Mahmoud Khalil Al-Husary','Husary_128kbps'],['Mohamed Siddiq El-Minshawi','Minshawy_Murattal_128kbps'],['Hani Ar-Rifai','Hani_Rifai_192kbps'],['Ali Al-Hudhaify','Hudhaify_128kbps'],['Muhammad Ayyub','Muhammad_Ayyoub_128kbps'],['Nasser Al-Qatami','Nasser_Alqatami_128kbps'],['Ibrahim Akhdar','Ibrahim_Akhdar_32kbps'],['Shahriar Parhizgar','Parhizgar_48kbps']];
+const SURAHS=['Al-Fatihah','Al-Baqarah','Aal-e-Imran','An-Nisa','Al-Maidah','Al-Anam','Al-Araf','Al-Anfal','At-Tawbah','Yunus','Hud','Yusuf','Ar-Rad','Ibrahim','Al-Hijr','An-Nahl','Al-Isra','Al-Kahf','Maryam','Ta-Ha','Al-Anbiya','Al-Hajj','Al-Muminun','An-Nur','Al-Furqan','Ash-Shuara','An-Naml','Al-Qasas','Al-Ankabut','Ar-Rum','Luqman','As-Sajdah','Al-Ahzab','Saba','Fatir','Ya-Sin','As-Saffat','Sad','Az-Zumar','Ghafir','Fussilat','Ash-Shura','Az-Zukhruf','Ad-Dukhan','Al-Jathiyah','Al-Ahqaf','Muhammad','Al-Fath','Al-Hujurat','Qaf','Adh-Dhariyat','At-Tur','An-Najm','Al-Qamar','Ar-Rahman','Al-Waqiah','Al-Hadid','Al-Mujadila','Al-Hashr','Al-Mumtahanah','As-Saff','Al-Jumuah','Al-Munafiqun','At-Taghabun','At-Talaq','At-Tahrim','Al-Mulk','Al-Qalam','Al-Haqqah','Al-Maarij','Nuh','Al-Jinn','Al-Muzzammil','Al-Muddaththir','Al-Qiyamah','Al-Insan','Al-Mursalat','An-Naba','An-Naziat','Abasa','At-Takwir','Al-Infitar','Al-Mutaffifin','Al-Inshiqaq','Al-Buruj','At-Tariq','Al-Ala','Al-Ghashiyah','Al-Fajr','Al-Balad','Ash-Shams','Al-Layl','Ad-Duhaa','Ash-Sharh','At-Tin','Al-Alaq','Al-Qadr','Al-Bayyinah','Az-Zalzalah','Al-Adiyat','Al-Qariah','At-Takathur','Al-Asr','Al-Humazah','Al-Fil','Quraysh','Al-Maun','Al-Kawthar','Al-Kafirun','An-Nasr','Al-Masad','Al-Ikhlas','Al-Falaq','An-Nas'];
+const AYAH=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+let DEF=JSON.parse(localStorage.getItem('sawt-defaults')||'null');
+const DEF0={language:'English',channel:'SimpleQuran',reciter:'Yasser Al-Dosari',translation:'Saheeh International',theme:'Cream & Teal',ambient:'none',goal:'10 minutes',vol:90,pitch:0,echo:15,speed:100,bass:0,treble:0,ambVol:25,done:false};
+if(!DEF)DEF={...DEF0};
+function saveDef(){localStorage.setItem('sawt-defaults',JSON.stringify(DEF));applyDefaults()}
+function applyDefaults(){
+ document.body.className=DEF.theme==='Night Teal'?'dark':DEF.theme==='Warm Gold'?'gold':'';
+ sel=DEF.channel==='All channels'?'All':DEF.channel; chips(); render();
+ $('reciter').value=DEF.reciter; $('ambient').value=DEF.ambient;
+ [['sVol',DEF.vol],['sPitch',DEF.pitch],['sEcho',DEF.echo],['sSpeed',DEF.speed],['sBass',DEF.bass],['sTreble',DEF.treble],['sAmb',DEF.ambVol]].forEach(([i,v])=>$(i).value=v);
+ syncSoundLabels();
+ $('defaultsText').textContent=`Default YT channel: ${DEF.channel} • Default reciter: ${DEF.reciter} • Language: ${DEF.language} • Translation: ${DEF.translation} • Theme: ${DEF.theme} • Ambient: ${DEF.ambient} • Daily goal: ${DEF.goal}`;
+}
+function resetDefaults(){DEF={...DEF0};saveDef();openWizard()}
+// wizard
+let step=0;
+const STEPS=[
+ {t:'Assalamu alaikum 🌙',s:'Welcome to SawtAlQuran. A little closer to the Quran, every day. First, your language:',key:'language',opts:['English','Arabic','Urdu']},
+ {t:'Choose your default YouTube channel',s:'Your home feed will open on this channel. You can change anytime.',key:'channel',opts:['All channels',...CHANNELS.map(c=>c.name)]},
+ {t:'Choose your default reciter',s:'The voice you love, ready in the audio player.',key:'reciter',opts:RECITERS.map(r=>r[0])},
+ {t:'Choose your translation',s:'For reading along with the Arabic.',key:'translation',opts:['Saheeh International','Dr. Mustafa Khattab (The Clear Quran)','Pickthall','Urdu — Fateh Muhammad Jalandhari','Arabic only']},
+ {t:'Set the scene',s:'Your space, your pace, your Quran.',key:'theme',opts:['Cream & Teal','Night Teal','Warm Gold']},
+ {t:'Ambient sounds',s:'Mix in gentle sounds behind your listening.',key:'ambient',opts:['none','rain','wind','ocean','fire']},
+ {t:'Your daily goal',s:'A little intention, every day.',key:'goal',opts:['5 minutes','10 minutes','20 minutes','30 minutes','1 surah a day']},
+];
+function openWizard(){step=0;$('wizard').style.display='grid';drawStep()}
+function drawStep(){
+ const st=STEPS[step];$('wdots').textContent='●'.repeat(step+1)+'○'.repeat(STEPS.length-step-1);
+ $('wbody').innerHTML=`<h2>${st.t}</h2><p class="sub">${st.s}</p><div class="opts">${st.opts.map(o=>`<button class="opt ${DEF[st.key]===o?'on':''}" onclick="DEF['${st.key}']='${o.replace(/'/g,"\\'")}';drawStep()">${o}</button>`).join('')}</div>`;
+ $('wback').style.visibility=step?'visible':'hidden';
+ $('wnext').textContent=step===STEPS.length-1?'Start listening ✓':'Next';
+}
+$('wback').onclick=()=>{if(step>0){step--;drawStep()}};
+$('wnext').onclick=()=>{if(step<STEPS.length-1){step++;drawStep()}else{DEF.done=true;$('wizard').style.display='none';saveDef();startAmbient()}};
+// audio engine
+$('reciter').innerHTML=RECITERS.map(r=>`<option>${r[0]}</option>`).join('');
+$('surahAudio').innerHTML=SURAHS.map((s,i)=>`<option value="${i+1}">${i+1}. ${s}</option>`).join('');
+$('surahAudio').value=36;
+let AC,audioEl,srcNode,master,bassF,trebF,wet,dry,delayNode,playing=false,curSurah=36,curAyah=1,ambNodes=null;
+function initAudio(){
+ if(AC)return; AC=new (window.AudioContext||window.webkitAudioContext)();
+ audioEl=new Audio(); audioEl.crossOrigin='anonymous'; audioEl.preservesPitch=false;
+ srcNode=AC.createMediaElementSource(audioEl);
+ bassF=AC.createBiquadFilter();bassF.type='lowshelf';bassF.frequency.value=200;
+ trebF=AC.createBiquadFilter();trebF.type='highshelf';trebF.frequency.value=4000;
+ master=AC.createGain(); dry=AC.createGain(); wet=AC.createGain();
+ const conv=AC.createConvolver(); const len=AC.sampleRate*2.2, buf=AC.createBuffer(2,len,AC.sampleRate);
+ for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+ conv.buffer=buf;
+ delayNode=AC.createDelay(1);delayNode.delayTime.value=0.28;
+ const fb=AC.createGain();fb.gain.value=0.32; delayNode.connect(fb);fb.connect(delayNode);
+ srcNode.connect(bassF);bassF.connect(trebF);trebF.connect(dry);dry.connect(master);
+ trebF.connect(conv);conv.connect(wet);trebF.connect(delayNode);delayNode.connect(wet);wet.connect(master);
+ master.connect(AC.destination);
+ audioEl.onended=()=>{if(playing)nextAyah()};
+ applySound();
+}
+function applySound(){
+ DEF.vol=+$('sVol').value;DEF.pitch=+$('sPitch').value;DEF.echo=+$('sEcho').value;DEF.speed=+$('sSpeed').value;DEF.bass=+$('sBass').value;DEF.treble=+$('sTreble').value;DEF.ambVol=+$('sAmb').value;DEF.ambient=$('ambient').value;DEF.reciter=$('reciter').value;
+ localStorage.setItem('sawt-defaults',JSON.stringify(DEF)); syncSoundLabels();
+ if(!AC)return;
+ master.gain.value=DEF.vol/100; bassF.gain.value=DEF.bass; trebF.gain.value=DEF.treble;
+ wet.gain.value=DEF.echo/100*0.9; dry.gain.value=1-DEF.echo/100*0.25;
+ if(audioEl)audioEl.playbackRate=(DEF.speed/100)*Math.pow(2,DEF.pitch/12);
+ if(ambNodes)ambNodes.gain.gain.value=DEF.ambVol/100*0.18;
+}
+function syncSoundLabels(){$('vVol').textContent=$('sVol').value+'%';$('vPitch').textContent=($('sPitch').value>0?'+':'')+$('sPitch').value;$('vEcho').textContent=$('sEcho').value+'%';$('vSpeed').textContent=($('sSpeed').value/100)+'x';$('vBass').textContent=$('sBass').value;$('vTreble').textContent=$('sTreble').value;$('vAmb').textContent=$('sAmb').value+'%'}
+['sVol','sPitch','sEcho','sSpeed','sBass','sTreble','sAmb'].forEach(id=>$(id).addEventListener('input',()=>{initAudio();applySound()}));
+$('ambient').addEventListener('change',()=>{DEF.ambient=$('ambient').value;saveDef();startAmbient()});
+$('reciter').addEventListener('change',()=>{DEF.reciter=$('reciter').value;saveDef()});
+function ayahUrl(){const f=RECITERS.find(r=>r[0]===$('reciter').value)[1];return `https://everyayah.com/data/${f}/${String(curSurah).padStart(3,'0')}${String(curAyah).padStart(3,'0')}.mp3`}
+function playAyah(){audioEl.src=ayahUrl();audioEl.playbackRate=(DEF.speed/100)*Math.pow(2,DEF.pitch/12);audioEl.play();$('nowPlaying').textContent=`▶ ${SURAHS[curSurah-1]} • Ayah ${curAyah} / ${AYAH[curSurah-1]} • ${$('reciter').value}`}
+function nextAyah(){if(curAyah<AYAH[curSurah-1]){curAyah++;playAyah()}else{playing=false;$('nowPlaying').textContent='✓ Surah complete. May Allah bless your listening.';$('playAudio').textContent='▶ Play surah'}}
+$('playAudio').onclick=()=>{initAudio();AC.resume();startAmbient();
+ if(playing){audioEl.pause();playing=false;$('playAudio').textContent='▶ Resume';return}
+ playing=true;$('playAudio').textContent='⏸ Pause';
+ if(!audioEl.src||curSurah!==+$('surahAudio').value){curSurah=+$('surahAudio').value;curAyah=1;playAyah()}else audioEl.play()};
+$('stopAudio').onclick=()=>{playing=false;if(audioEl){audioEl.pause();audioEl.removeAttribute('src')}curAyah=1;$('playAudio').textContent='▶ Play surah';$('nowPlaying').textContent='Stopped.'};
+function startAmbient(){
+ if(!AC)initAudio(); if(ambNodes){try{ambNodes.src.stop()}catch(e){} ambNodes=null}
+ const kind=$('ambient').value; if(kind==='none')return;
+ const len=AC.sampleRate*3,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);let last=0;
+ for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=kind==='rain'?w*0.5:last*3.2}
+ const src=AC.createBufferSource();src.buffer=buf;src.loop=true;
+ const f=AC.createBiquadFilter();f.type=kind==='rain'?'highpass':'lowpass';f.frequency.value=kind==='rain'?900:kind==='fire'?500:400;
+ const g=AC.createGain();g.gain.value=DEF.ambVol/100*0.18;
+ if(kind==='wind'||kind==='ocean'){const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=kind==='wind'?0.13:0.07;lg.gain.value=220;lfo.connect(lg);lg.connect(f.frequency);lfo.start()}
+ src.connect(f);f.connect(g);g.connect(AC.destination);src.start();ambNodes={src,gain:g};
+}
+applyDefaults();
+if(!DEF.done)openWizard();
+
 </script></body></html>
